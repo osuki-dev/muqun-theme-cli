@@ -1,5 +1,14 @@
 # @osuki-dev/muqun-theme
 
+## 2.5.1
+
+### Patch Changes
+
+- [#42](https://github.com/osuki-dev/muqun-theme-cli/pull/42) [`3d3ff5a`](https://github.com/osuki-dev/muqun-theme-cli/commit/3d3ff5a4fcbe03fcd19c9d63de526d298c7fa913) Thanks [@ryuhzk](https://github.com/ryuhzk)! - Normalize the command entry point to a package-relative bin path to avoid npm
+  reporting a misleading executable-removal warning. Verify the installed published command before creating
+  release tags; registry processing delays or a missing executable now fail the
+  release check instead of being hidden by an echo command.
+
 ## 2.5.0
 
 ### Minor Changes
