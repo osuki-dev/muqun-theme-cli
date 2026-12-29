@@ -106,7 +106,25 @@ jobs:
           npm --version
           echo "provenance: $NPM_CONFIG_PROVENANCE"
           bun run release:packages
-          echo "published: $(bun pm view "@osuki-dev/muqun-theme@${{ needs.version.outputs.version }}" version)"
+
+      - name: Verify the published command
+        env:
+          PUBLISHED_VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          # npm may accept publication before the package is publicly available.
+          # Verify the installed executable, not only registry metadata: a missing
+          # bin entry must fail here before a release tag promises a usable CLI.
+          for attempt in $(seq 1 30); do
+            if actual="$(bunx "@osuki-dev/muqun-theme@$PUBLISHED_VERSION" --version 2>/dev/null)" &&
+               [ "$actual" = "muqun-theme v$PUBLISHED_VERSION" ]; then
+              echo "$actual is available and executable"
+              exit 0
+            fi
+            echo "Waiting for executable package $PUBLISHED_VERSION ($attempt/30)"
+            sleep 10
+          done
+          echo "Published package is not executable after the availability window" >&2
+          exit 1
 
       - name: Tag
         # After a successful publish, not before, so a tag always means a
