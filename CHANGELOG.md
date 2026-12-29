@@ -1,5 +1,22 @@
 # @osuki-dev/muqun-theme
 
+## 2.5.0
+
+### Minor Changes
+
+- [#40](https://github.com/osuki-dev/muqun-theme-cli/pull/40) [`8678f42`](https://github.com/osuki-dev/muqun-theme-cli/commit/8678f429e51afc6aca84483f77f8e550c6f14e3e) Thanks [@ryuhzk](https://github.com/ryuhzk)! - Support optional Home artwork composition profiles for Classic, Editorial and Desktop,
+  including responsive anchoring, size, offsets and edge fades. Recognize independent
+  shared Bots, reply, Bot management and new-session artwork slots, with an explicit
+  null-preserving shared Bots fallback contract for renderers. Allow responsive action
+  image dimensions through homeActionSizes while keeping hit targets host-owned. Preserve these fields through
+  theme packaging and document semantic icon fallbacks, full-figure composition and
+  noninteractive artwork. Existing packs retain their legacy placement.
+
+- [#40](https://github.com/osuki-dev/muqun-theme-cli/pull/40) [`8678f42`](https://github.com/osuki-dev/muqun-theme-cli/commit/8678f429e51afc6aca84483f77f8e550c6f14e3e) Thanks [@ryuhzk](https://github.com/ryuhzk)! - Recognize semantic Home icons for Bots, management, sessions, terminals, computers,
+  projects, disclosure, attention, search and close, plus the existing conversation
+  control. Expose optional roles as null in new scaffolds and document the App's
+  legacy and native fallbacks. Existing theme packs need no migration.
+
 ## 2.4.1
 
 ### Patch Changes
