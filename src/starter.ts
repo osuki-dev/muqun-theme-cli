@@ -7,8 +7,8 @@ export { THEME_STARTER_JSON };
  * The starter manifest, parsed fresh for each caller.
  *
  * Colours only, because that is what the app's own starter is, and this stays a
- * faithful snapshot of it -- `__tests__/skill.test.ts` pins it to the authoring
- * skill, so it cannot quietly grow. The complete theme `init` writes is a
+ * faithful snapshot of it. The authoring skill's data is regenerated with
+ * `scripts/export-theme-skill.ts`. The complete theme `init` writes is a
  * different thing built on top of this one: see `scaffold.ts`, which is this
  * package's own artefact and has no upstream counterpart.
  *

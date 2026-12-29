@@ -104,8 +104,9 @@ export function createThemeScaffold(slug?: string): ThemeScaffold {
     preview: 'preview',
 
     // Shared across both modes. A slot omitted here inherits nothing and simply
-    // draws no artwork. The optional overhanging Home decoration needs authored
-    // transparent artwork and is deliberately omitted from this generic scaffold.
+    // draws no artwork. The Home overhang and shared-Bots/reply/management/new-session
+    // action images need authored transparent artwork. Leave those slots absent
+    // so generic opaque placeholders never obscure content or replace useful icons.
     decoration: {
       'home.wallpaper': { asset: 'home-wallpaper', fit: 'cover' as const },
       'navigation.background': { asset: 'navigation', fit: 'cover' as const },
@@ -133,6 +134,18 @@ export function createThemeScaffold(slug?: string): ThemeScaffold {
     // `template` takes the glyph's shape from the image's alpha and its colour
     // from the theme, so one drawing is correct in light and dark.
     icons: {
+      // Optional Home roles: retain native glyphs until the author supplies artwork.
+      'chrome.search': null,
+      'chrome.close': null,
+      'chrome.conversation': null,
+      'home.bots': null,
+      'home.bot-manage': null,
+      'home.sessions': null,
+      'home.terminal': null,
+      'home.computer': null,
+      'home.project': null,
+      'home.disclosure': null,
+      'home.attention': null,
       'chrome.scan': { asset: 'icon-scan', render: 'template' as const },
       'chrome.settings': { asset: 'icon-settings', render: 'template' as const },
       'chrome.parameters': { asset: 'icon-parameters', render: 'template' as const },
