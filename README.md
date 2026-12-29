@@ -1078,3 +1078,11 @@ the app is correct and this package has drifted — please
 ## License
 
 Apache-2.0
+
+
+## Home icon customization (unreleased)
+
+See [the Home slot inventory](skills/muqun-theme/references/home-slots.md) for the independent Bots, management,
+computer, terminal, session, search and disclosure roles, legacy fallbacks, and
+the distinction between theme artwork and per-Bot avatars. The extension is
+optional; existing themes remain usable without migration.

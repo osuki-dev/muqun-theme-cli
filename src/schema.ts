@@ -156,6 +156,17 @@ export const THEME_ICONS = [
   'chrome.settings',
   'chrome.parameters',
   'home.arrow',
+  'chrome.conversation',
+  'chrome.search',
+  'chrome.close',
+  'home.bots',
+  'home.bot-manage',
+  'home.sessions',
+  'home.terminal',
+  'home.computer',
+  'home.project',
+  'home.disclosure',
+  'home.attention',
 ] as const;
 export type ThemeIconName = (typeof THEME_ICONS)[number];
 
