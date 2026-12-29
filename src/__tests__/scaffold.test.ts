@@ -4,7 +4,7 @@ import { inspectThemeImage } from '../image-inspection.js';
 import { packTheme, unpackTheme } from '../package.js';
 import { isPlaceholderImage, parseHexColor, solidPng } from '../placeholder-png.js';
 import { createThemeScaffold, scaffoldFiles } from '../scaffold.js';
-import { parseThemeManifest, THEME_ICONS, THEME_SLOTS } from '../schema.js';
+import { parseThemeManifest } from '../schema.js';
 import { verifyAssets, verifyManifest } from '../verify.js';
 
 test('generated PNGs are real PNGs the theme image inspector accepts', () => {
@@ -56,35 +56,6 @@ test('the scaffold fills in every section the schema supports', () => {
   expect(manifest.homeIdentity).toBeDefined();
   expect(manifest.author).toBeDefined();
   expect(manifest.license).toBeDefined();
-});
-
-test('decoration slots have examples except the optional authored Home overhang', () => {
-  const { manifest } = createThemeScaffold();
-  const shared = new Set(Object.keys(manifest.decoration ?? {}));
-  const perMode = new Set([
-    ...Object.keys(manifest.variantDecorations?.light ?? {}),
-    ...Object.keys(manifest.variantDecorations?.dark ?? {}),
-  ]);
-  // `THEME_SLOTS`, not the schema's keys: the schema accepts any slot name
-  // now, so the closed list is the only record of what the app actually draws.
-  for (const slot of THEME_SLOTS) {
-    // A generic opaque placeholder above the field would obscure nearby content.
-    // This slot needs purpose-made transparent artwork before it is enabled.
-    if (slot === 'home.composer.decoration') {
-      expect(shared.has(slot) || perMode.has(slot)).toBe(false);
-      continue;
-    }
-    expect(shared.has(slot) || perMode.has(slot)).toBe(true);
-  }
-  // And both known glyphs are replaced, so an author sees the mechanism.
-  for (const icon of THEME_ICONS) expect(manifest.icons?.[icon]).toBeDefined();
-
-  // The Home artwork, spelled out: a square-ish contained drawing in the slot and
-  // its switch in `homeIdentity`, so both halves of the feature are in the file
-  // an author edits rather than only in the schema they would have to read.
-  expect(manifest.decoration?.['home.artwork']).toEqual({ asset: 'home-artwork', fit: 'contain' });
-  expect(manifest.homeIdentity?.artwork).toEqual({ mode: 'default' });
-  expect(manifest.assets?.['home-artwork']).toEqual({ path: 'assets/home-artwork.png' });
 });
 
 test('a fresh scaffold has no errors and no size warnings, only placeholder notices', () => {

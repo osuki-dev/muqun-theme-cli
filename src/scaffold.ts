@@ -104,8 +104,9 @@ export function createThemeScaffold(slug?: string): ThemeScaffold {
     preview: 'preview',
 
     // Shared across both modes. A slot omitted here inherits nothing and simply
-    // draws no artwork. The optional overhanging Home decoration needs authored
-    // transparent artwork and is deliberately omitted from this generic scaffold.
+    // draws no artwork. The Home overhang and shared-Bots/reply/management/new-session
+    // action images need authored transparent artwork. Leave those slots absent
+    // so generic opaque placeholders never obscure content or replace useful icons.
     decoration: {
       'home.wallpaper': { asset: 'home-wallpaper', fit: 'cover' as const },
       'navigation.background': { asset: 'navigation', fit: 'cover' as const },

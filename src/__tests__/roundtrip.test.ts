@@ -1,10 +1,11 @@
 import { expect, test } from 'bun:test';
 
+import { resolveHomeComposition } from '../home-composition.js';
 import { sha256 } from '../digest.js';
 import { packTheme, unpackTheme } from '../package.js';
 import { parseThemeManifest, type ThemeManifest } from '../schema.js';
 import { createThemeStarter } from '../starter.js';
-import { verifyAssets } from '../verify.js';
+import { verifyAssets, verifyManifest } from '../verify.js';
 
 /**
  * A real 1x1 PNG, not a structural fixture.
@@ -145,4 +146,38 @@ test('verification refuses an animated WebP that the ZIP layer would happily car
   expect(issues.some((issue) => issue.severity === 'error' && issue.path === 'assets.motion')).toBe(
     true
   );
+});
+
+
+test('Home profiles and responsive action artwork survive an offline round trip', () => {
+  const theme = themeWithArtwork();
+  theme.manifest.homeActionSizes = {
+    'home.reply.artwork': { width: 200, height: 72, compact: { width: 160 } },
+    'home.bots.artwork': { width: 80, height: 60 },
+    'home.bot-manage.artwork': {},
+    'home.session-create.artwork': { regular: { width: 96, height: 48 } },
+  };
+  theme.manifest.homeComposition = {
+    default: { anchor: 'bottom-right', width: 0.8, fade: 'left', compact: { width: 1 } },
+    editorial: { anchor: 'left', regular: { width: 0.6, fade: 'right' } },
+    desktop: { height: 0.9, offsetX: -0.1 },
+  };
+  theme.manifest.decoration = {
+    ...theme.manifest.decoration,
+    'home.bots.artwork': { asset: 'crest', fit: 'contain', compact: { asset: 'paper' } },
+    'home.reply.artwork': { asset: 'crest', fit: 'contain', compact: { asset: 'paper', opacity: 0.9 } },
+    'home.bot-manage.artwork': { asset: 'paper', fit: 'contain', regular: null },
+    'home.session-create.artwork': { asset: 'crest', fit: 'contain' },
+  };
+  theme.manifest.variantDecorations = {
+    dark: { 'home.reply.artwork': null, 'home.session-create.artwork': { asset: 'paper' } },
+  };
+  const restored = unpackTheme(packTheme(theme));
+  expect(restored.manifest).toEqual(theme.manifest);
+  expect(restored.assets).toEqual(theme.assets);
+  expect(resolveHomeComposition(restored.manifest.homeComposition, 'editorial', 'regular')).toMatchObject({
+    anchor: 'left', width: 0.6, fade: 'right',
+  });
+  expect(verifyManifest(restored.manifest)).toEqual([]);
+  expect(verifyAssets(restored.manifest, restored.assets).issues).toEqual([]);
 });

@@ -59,19 +59,24 @@ Missing, null, unavailable or failed images fall back without empty touch target
 Older Apps ignore these new icon names and keep native controls; schemaVersion stays 1.
 Do not guess a minimum released App version or claim an unpublished extension is live.
 
-## Existing artwork slots cover the new composition
+## Artwork slots
 
 | Slot | Purpose and constraints |
 | --- | --- |
 | `home.wallpaper` / `shell.wallpaper` | Quiet full-scene ground; Home overrides shared wallpaper |
-| `home.artwork` | Shared foreground character, with compact/regular crops and focal points |
+| `home.artwork` | Shared fixed foreground character, with optional homeComposition profiles |
+| `home.bots.artwork` | Shared original-color Bots illustration; management inherits only when its resolved artwork is undefined |
+| `home.reply.artwork` | Wordless Home reply/continue action image |
+| `home.bot-manage.artwork` | Wordless Bot management action image |
+| `home.session-create.artwork` | Wordless new-session action image |
 | `home.composer.background` | Optional quiet illustration inside the Home reply field |
 | `home.composer.decoration` | Optional bounded noninteractive overhang above the reply field |
 | `navigation.background`, `actions.background` | Existing control surfaces, only where that surface is rendered |
 | `cards.decoration`, `tabs.background` | Existing consumers only; borderless rows do not need a panel |
 | `empty.artwork`, `launch.artwork` | Empty/startup illustrations, separate from Bot identity |
 
-No new decoration slot is advertised without a renderer. Borderless designs use
+See [Home composition and illustrated actions](home-composition.md) for the exact
+profile precedence, responsive behavior, action sizing and fallback contract. Borderless designs use
 composition, typography and spacing; artwork cannot add chrome, reserve layout height,
 obscure labels, or receive touches. Full-scene wallpapers already containing the
 character should not also place a duplicate foreground. Do not encode navigation

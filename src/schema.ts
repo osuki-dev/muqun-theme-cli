@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { homeCompositionSchema } from './home-composition.js';
+import { homeActionSizesSchema } from './home-action-sizes.js';
 
 export const THEME_LIMITS = Object.freeze({
   manifestBytes: 256 * 1024,
@@ -220,6 +222,10 @@ export const THEME_SLOTS = [
   'shell.wallpaper',
   'home.wallpaper',
   'home.artwork',
+  'home.bots.artwork',
+  'home.reply.artwork',
+  'home.bot-manage.artwork',
+  'home.session-create.artwork',
   'home.composer.background',
   'home.composer.decoration',
   'navigation.background',
@@ -300,6 +306,8 @@ const semver = z
  * sensible fallback -- the one case where refusing is the kindest answer.
  */
 export const themeManifestSchema = z.object({
+  homeComposition: homeCompositionSchema.optional(),
+  homeActionSizes: homeActionSizesSchema.optional(),
   format: z.literal('muqun-theme'),
   schemaVersion: z.int().min(1),
   id: identifier,
